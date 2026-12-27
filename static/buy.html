@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diesel on Demand</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<section id="login-view" class="login-wrap">
+  <div class="card login-card">
+    <div class="logo">D</div>
+    <h1>Log ind på din konto</h1>
+    <input id="code" type="text" placeholder="Lejlighedskode" autocomplete="off">
+    <input id="pin" type="password" placeholder="Pinkode / adgangskode" autocomplete="off">
+    <button id="login" class="primary">Log ind</button>
+    <p id="login-error" class="err"></p>
+  </div>
+</section>
+
+<!-- ONBOARDING (first login with temp PIN) -->
+<section id="onboarding-view" class="login-wrap hidden">
+  <div class="card login-card">
+    <div class="logo">D</div>
+    <h1>Velkommen — fuldend din profil</h1>
+    <input id="on-name" type="text" placeholder="Fulde navn" autocomplete="name">
+    <input id="on-email" type="email" placeholder="Email" autocomplete="email">
+    <input id="on-pin-new" type="password" inputmode="numeric" placeholder="Vælg pinkode (4 cifre)">
+    <input id="on-pin-repeat" type="password" inputmode="numeric" placeholder="Gentag pinkode">
+    <input id="on-password" type="password" placeholder="Vælg adgangskode (min. 8 tegn)">
+    <button id="complete-profile" class="primary">Gem og fortsæt</button>
+    <p id="on-error" class="err"></p>
+  </div>
+</section>
+
+<!-- APP -->
+<div id="app" class="hidden">
+
+  <aside id="sidebar">
+    <div class="brand" style="padding: 6px 12px 20px;">
+      <div class="logo">D</div> Diesel on Demand
+    </div>
+    <nav>
+      <a class="nav-item" href="#/oversigt" data-route="oversigt">Oversigt</a>
+      <a class="nav-item" href="#/historik" data-route="historik">Historik</a>
+      <a class="nav-item" href="#/forbrug" data-route="forbrug">Forbrug</a>
+      <div class="nav-group">Konto</div>
+      <a class="nav-item" href="#/konto/profil" data-route="konto/profil">Profil</a>
+      <a class="nav-item" href="#/konto/pinkode" data-route="konto/pinkode">Skift pinkode</a>
+      <a class="nav-item" href="#/konto/adgangskode" data-route="konto/adgangskode">Skift adgangskode</a>
+    </nav>
+    <button id="logout" class="logout">Log ud</button>
+  </aside>
+  <div id="scrim" class="hidden"></div>
+
+  <main>
+    <header class="topbar">
+      <button id="menu-btn" class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+      <div class="pill"><b id="price-pill">–</b> kr/L</div>
+    </header>
+
+    <!-- OVERSIGT -->
+    <section id="view-oversigt" class="view">
+      <div class="card">
+        <div class="label">Din saldo</div>
+        <div class="saldo"><span id="balance">–</span> <small>liter</small></div>
+        <div class="sub">Lejlighed <b id="apt-code">–</b> · svarende til ca. <b><span id="balance-kr">–</span> kr</b></div>
+      </div>
+      <div class="card">
+        <div class="label">Køb diesel</div>
+        <div class="chips">
+          <button class="chip" data-liters="5">5 L</button>
+          <button class="chip active" data-liters="10">10 L</button>
+          <button class="chip" data-liters="20">20 L</button>
+        </div>
+        <input id="liters" type="number" min="1" max="100" step="1" value="20">
+        <div class="total-row">
+          <span class="sub">Pris i alt</span>
+          <span class="amount" id="total">–</span>
+        </div>
+        <button id="buy" class="primary">Gå til betaling</button>
+        <p id="buy-error" class="err"></p>
+      </div>
+    </section>
+
+    <!-- HISTORIK -->
+    <section id="view-historik" class="view hidden">
+      <h2 class="page-title">Historik</h2>
+      <div class="card">
+        <table>
+          <thead><tr><th>Dato</th><th>Type</th><th>Liter</th><th>Saldo</th></tr></thead>
+          <tbody id="history-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FORBRUG -->
+    <section id="view-forbrug" class="view hidden">
+      <h2 class="page-title">Forbrug – seneste 30 dage</h2>
+      <div class="card">
+        <div id="chart" class="chart"></div>
+        <p id="usage-empty" class="sub hidden" style="text-align:center;">Ingen tapninger endnu.</p>
+      </div>
+    </section>
+
+    <!-- PROFIL -->
+    <section id="view-konto-profil" class="view hidden">
+      <h2 class="page-title">Profil</h2>
+      <div class="card">
+        <div class="kv"><span>Navn</span><span id="pf-name">–</span></div>
+        <div class="kv"><span>Email</span><span id="pf-email">–</span></div>
+        <div class="kv"><span>Lejlighedskode</span><span id="pf-code">–</span></div>
+        <div class="kv"><span>Saldo</span><span id="pf-balance">–</span></div>
+      </div>
+    </section>
+
+    <!-- SKIFT PINKODE -->
+    <section id="view-konto-pinkode" class="view hidden">
+      <h2 class="page-title">Skift pinkode</h2>
+      <div class="card">
+        <p class="sub" style="margin:0 0 10px;">Pinkoden bruges på tappestationens keypad. Log ind på web med din adgangskode.</p>
+        <input id="pin-new" type="password" inputmode="numeric" placeholder="Ny pinkode (4 cifre)">
+        <input id="pin-repeat" type="password" inputmode="numeric" placeholder="Gentag ny pinkode">
+        <button id="change-pin" class="primary">Skift pinkode</button>
+        <p id="pin-msg" class="err"></p>
+      </div>
+    </section>
+
+    <!-- SKIFT ADGANGSKODE -->
+    <section id="view-konto-adgangskode" class="view hidden">
+      <h2 class="page-title">Skift adgangskode</h2>
+      <div class="card">
+        <input id="pw-current" type="password" placeholder="Nuværende adgangskode">
+        <input id="pw-new" type="password" placeholder="Ny adgangskode (min. 8 tegn)">
+        <input id="pw-repeat" type="password" placeholder="Gentag ny adgangskode">
+        <button id="change-password" class="primary">Skift adgangskode</button>
+        <p id="pw-msg" class="err"></p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+    <!-- CHAT -->
+    <button id="chat-fab" aria-label="Chat">💬</button>
+    <div id="chat-panel" class="hidden">
+      <div id="chat-head">
+        <span>Support</span>
+        <button id="chat-close" aria-label="Luk">×</button>
+      </div>
+      <div id="chat-body"></div>
+      <div id="chat-input-row">
+        <input id="chat-input" type="text" placeholder="Spørg om alt..." autocomplete="off">
+        <button id="chat-send" class="primary">Send</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+
+<script src="/static/script.js"></script>
+</body>
+</html>

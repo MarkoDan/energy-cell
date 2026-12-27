@@ -1,0 +1,21 @@
+# secrets
+.env
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# data & model artifacts
+persist_dir/
+*.pem
+*.key
+
+# os / editor
+.DS_Store
+.vscode/
+.idea/
+
+# misc
+*.log

@@ -1,0 +1,17 @@
+User types PIN + liters on keypad
+        │
+        ▼
+ESP32 ──POST /tap/start────► Backend: verify PIN, check balance
+        ◄───{authorized, session_id}───
+        │
+        ▼ (valve opens, pump runs)
+ESP32 counts YF-S401 pulses locally
+        │
+        ▼  (every ~2 seconds)
+ESP32 ──POST /tap/{id}/pulses──► Backend: delivered = pulses ÷ CAL
+        ◄───{keep_flowing: true/false}───
+        │
+   delivered >= requested?  ──► ESP32 closes valve
+        │
+        ▼
+ESP32 ──POST /tap/{id}/finish──► Backend: debit account, write transaction

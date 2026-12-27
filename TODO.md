@@ -1,0 +1,3 @@
+- [ ] /users/{user_id}/unlock has NO AUTH — protect with admin login (admin module)
+- [ ] /admin/* endpoints need an admin API key or login
+- [ ] rotate DB password + WiFi password (from chat history)

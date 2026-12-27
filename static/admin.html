@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diesel on Demand – Admin</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .stat { background: var(--card2); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .stat .num { font-size: 25px; font-weight: 800; }
+  .tankbar { height: 14px; background: var(--card2); border-radius: 999px; overflow: hidden; margin: 10px 0 14px; }
+  .tankbar > div { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .4s; }
+  .cfg-row { display: flex; gap: 8px; margin-bottom: 8px; }
+  .cfg-row input { margin-bottom: 0; }
+  .rowbtn { width: auto; padding: 10px 16px; white-space: nowrap; }
+  td button { width: auto; padding: 6px 12px; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap" style="max-width: 900px;">
+
+  <header class="topbar" style="position: static;">
+    <div class="brand"><div class="logo">D</div> Admin</div>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <div class="pill" id="conn-pill">Afventer login</div>
+      <button id="logout" class="logout" style="display:none;">Log ud</button>
+    </div>
+  </header>
+
+  <section id="login-view" class="card">
+    <div class="label">Administrator-login</div>
+    <input id="admin-email" type="email" placeholder="Email" autocomplete="username">
+    <input id="admin-password" type="password" placeholder="Adgangskode" autocomplete="current-password">
+    <button id="connect" class="primary">Log ind</button>
+    <p id="login-error" class="err"></p>
+  </section>
+
+  <div id="admin-app" class="hidden">
+
+    <div class="grid-2">
+        <div class="card">
+      <div class="label">Tank</div>
+      <div class="saldo" style="font-size: 30px;"><span id="tank-level">–</span>
+        <small>/ <span id="tank-cap">–</span> L</small></div>
+      <div class="tankbar"><div id="tank-fill" style="width: 0%;"></div></div>
+      <div class="cfg-row">
+        <input id="refill-liters" type="number" min="1" placeholder="Påfyld antal liter">
+        <button id="refill" class="primary rowbtn">Påfyld</button>
+      </div>
+      <p id="refill-msg" class="err"></p>
+    </div>
+
+    <div class="card">
+      <div class="label">Nøgletal</div>
+      <div class="stat-grid" id="stats"></div>
+    </div>
+
+    </div>
+    <div class="card">
+      <div class="label">Aktive tapninger</div>
+      <table>
+        <thead><tr><th>ID</th><th>Lejlighed</th><th>Ønsket</th><th>Leveret</th><th>Startet</th><th></th></tr></thead>
+        <tbody id="sessions-body"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="label">Konfiguration</div>
+      <div id="cfg-list"></div>
+      <p id="cfg-msg" class="err"></p>
+    </div>
+
+    <div class="card">
+      <div class="label">Lås bruger op</div>
+      <div class="cfg-row">
+        <input id="unlock-id" type="number" min="1" placeholder="Bruger-ID">
+        <button id="unlock" class="primary rowbtn">Lås op</button>
+      </div>
+      <p id="unlock-msg" class="err"></p>
+    </div>
+
+  </div>
+</div>
+<script src="/static/admin.js"></script>
+</body>
+</html>
